@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Expense Splitter</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Smart Expense Splitter</h1>
+            <p>Split bills easily and efficiently with friends</p>
+        </header>
+
+        <div class="grid">
+            <!-- Section 1: Add Members -->
+            <div class="card">
+                <h2>1. Add Members</h2>
+                <div class="input-group">
+                    <input type="text" id="member-name" placeholder="Enter member name">
+                    <button onclick="addMember()">Add</button>
+                </div>
+                <ul id="members-list" class="list"></ul>
+            </div>
+
+            <!-- Section 2: Add Expenses -->
+            <div class="card">
+                <h2>2. Add Expense</h2>
+                <div class="form-group">
+                    <select id="expense-payer">
+                        <option value="">Select Payer</option>
+                    </select>
+                    <input type="number" id="expense-amount" placeholder="Amount (₹)" min="0">
+                    <input type="text" id="expense-category" placeholder="Category (e.g. Food)">
+                    <button class="btn-primary" onclick="addExpense()">Add Expense</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: Overview & Calculation -->
+        <div class="card full-width">
+            <h2>3. Expenses Overview</h2>
+            <ul id="expenses-list" class="list expense-list"></ul>
+            <div class="summary-box">
+                <p>Total Expenses: <span id="total-expense">₹0.00</span></p>
+                <p>Per Person Share: <span id="per-person-share">₹0.00</span></p>
+            </div>
+            <button class="btn-calculate" onclick="calculateSplit()">Calculate Split & Settlement</button>
+        </div>
+
+        <!-- Section 4: Results (Balances & Settlements) -->
+        <div class="grid results-grid" id="results-section" style="display: none;">
+            <div class="card">
+                <h2>Net Balances</h2>
+                <p class="subtitle">Green means receive, red means owe.</p>
+                <ul id="balances-list" class="list balances-list"></ul>
+            </div>
+            <div class="card">
+                <h2>Final Settlements</h2>
+                <p class="subtitle">Who pays whom</p>
+                <ul id="settlements-list" class="list settlements-list"></ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
